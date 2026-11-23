@@ -1,10 +1,10 @@
 {
   "Andysis/co-trained-CADx": 15,
   "BryantGary/IJCAI23-Dual-view-Correlation-Hybrid-Attention-Network": 8,
-  "HK-Shi/Bidirectional-SemiSupervised-Dual-branch-CNN": 12,
+  "HK-Shi/Bidirectional-SemiSupervised-Dual-branch-CNN": 13,
   "Huster-Hq/ADD": 12,
   "Huster-Hq/DADA": 15,
-  "Huster-Hq/M2C": 18,
+  "Huster-Hq/M2C": 19,
   "Huster-Hq/MonoBox": 25,
   "Huster-Hq/PSDNet": 9,
   "Huster-Hq/PaGKD": 11,
