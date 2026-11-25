@@ -327,6 +327,8 @@ redirect_from:
 
 ## 成果入选
 
+- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">成果入选</span> *2026.08* 《基于长尾数据增强的多模态结肠镜辅助诊断智能体》入选2026年武汉市“人工智能+医疗”创新应用成果（典型行业模型和智能体）。[官方通知](https://jxj.wuhan.gov.cn/xwzx_9/tztg/202608/t20260807_2830985.html)
+
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">成果入选</span> *2021.12* 《面向脑胶质瘤手术的新型人工智能神经外科精准手术系统》入选湖北省科学技术厅发布的“2021湖北人工智能重大创新成果（场景）”。[发布报道](https://www.wuhan.gov.cn/sy/whyw/202112/t20211219_1876189.shtml)
 
 ## 个人荣誉
