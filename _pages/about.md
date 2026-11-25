@@ -30,7 +30,7 @@ redirect_from:
 
 我的研究方向为重大疾病人工智能辅助筛查与手术治疗（近几年主要聚焦于微创外科、消化内镜等）。我曾获评武汉市优秀青年人才, 校教师先进典型培育对象和优秀共产党员等荣誉称号。
 
-近五年，我主持了国家自然科学基金青年项目1项、面上项目1项，担任科技部青年科学家项目课题负责人（总排名第二），并主持了武汉市科技重大专项“卡脖子”技术攻关课题。我的研究成果《基于深度学习的冠状动脉、肺动脉CTA辅助诊断系统的研究及临床应用》获得省科技进步二等奖；《面向脑胶质瘤手术的新型人工智能神经外科精准手术系统》入选湖北省人工智能重大创新成果（场景），并被央视、《长江日报》等媒体报道。
+近五年，我主持了国家自然科学基金青年项目1项、面上项目1项，担任科技部青年科学家项目课题负责人（总排名第二），并主持了武汉市科技重大专项“卡脖子”技术攻关课题。我的研究成果《基于深度学习的冠状动脉、肺动脉CTA辅助诊断系统的研究及临床应用》获得省科技进步二等奖。《面向脑胶质瘤手术的新型人工智能神经外科精准手术系统》入选“2021湖北人工智能重大创新成果（场景）”，并被央视、《长江日报》等媒体报道。
 
 我以第一作者或通讯作者发表50余篇高水平论文，其中包括**8篇**影响因子大于10的顶级期刊论文（Medical Image Analysis, IEEE Transactions on Medical Imaging），以及**30篇**发表于IEEE JBHI、Pattern Recognition、CVPR、NeurIPS、ICCV、ECCV、MICCAI、AAAI、IJCAI、ACM MM、BIBM等国际顶级期刊与会议。此外，我已获授权或公开发明专利10余项。
 
@@ -324,6 +324,10 @@ redirect_from:
 ## 科技奖励
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">科技奖励</span> *2023.02* “湖北省科技进步二等奖”，湖北省人民政府
+
+## 成果入选
+
+- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">成果入选</span> *2021.12* 《面向脑胶质瘤手术的新型人工智能神经外科精准手术系统》入选湖北省科学技术厅发布的“2021湖北人工智能重大创新成果（场景）”。[发布报道](https://www.wuhan.gov.cn/sy/whyw/202112/t20211219_1876189.shtml)
 
 ## 个人荣誉
 
