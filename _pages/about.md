@@ -304,7 +304,7 @@ redirect_from:
 
 # 🎤 学术交流
 
-- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">主会场报告</span> *走向医学智能体：人工智能赋能肿瘤筛诊与精准手术*，2026武汉协和临床营养学术大会，武汉新世界酒店，2026.11.27。
+- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">特邀报告</span> *走向医学智能体：人工智能赋能肿瘤筛诊与精准手术*，2026武汉协和临床营养学术大会，武汉，2026.11.27，**主会场报告**。
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">特邀报告</span> *泌尿外科手术分析与空间智能技术与应用*，联影泌尿外科技术发展委员会成立仪式 · 暨战略研讨会，武汉，2026.11.18，**特邀报告**。
 
