@@ -98,6 +98,7 @@
       top10: 0,
       a: 0,
       b: 0,
+      hasCitations: false,
       citations: 0,
       stars: 0
     };
@@ -112,16 +113,19 @@
         $yearSpan.attr('data-year-stats-base', baseText);
       }
 
-      // Collect all <li> between this h2 and the next h2
-      var $items = $h2.nextUntil('h2').find('li');
+      var $items = $h2.nextUntil('h1, h2').find('li');
       if (!$items.length) return;
 
       var totalCitations = 0;
       var totalStars = 0;
+      var hasCitations = false;
 
       $items.each(function() {
         var citedMatch = $(this).find('.paper-cited').text().match(/(\d+)/);
-        if (citedMatch) totalCitations += parseInt(citedMatch[1], 10);
+        if (citedMatch) {
+          hasCitations = true;
+          totalCitations += parseInt(citedMatch[1], 10);
+        }
 
         $(this).find('.gh-stats').each(function() {
           var starMatch = $(this).text().match(/(\d+)/);
@@ -137,10 +141,11 @@
       totals.b += statCount(baseText, 'B');
       totals.citations += totalCitations;
       totals.stars += totalStars;
+      totals.hasCitations = totals.hasCitations || hasCitations;
 
       var decoratedBase = baseText.replace(/^([（(])(\d+)/, '$1📄×$2');
       $yearSpan.text(
-        decoratedBase.replace(/([）)])$/, '；📈×' + totalCitations + '；⭐×' + totalStars + '$1')
+        decoratedBase.replace(/([）)])$/, (hasCitations ? '；📈×' + totalCitations : '') + '；⭐×' + totalStars + '$1')
       );
     });
 
@@ -150,7 +155,7 @@
       ', Top10x' + totals.top10 +
       ', Ax' + totals.a +
       ', Bx' + totals.b +
-      '；📈×' + totals.citations +
+      (totals.hasCitations ? '；本栏已匹配论文被引合计 ' + totals.citations + ' 次' : '') +
       '；⭐×' + totals.stars +
       ')'
     );

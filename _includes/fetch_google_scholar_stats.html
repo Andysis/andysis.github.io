@@ -5,12 +5,30 @@
         {% else %}
         var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
         {% endif %}
-        // The stats branch is force-updated, so bypass any stale browser copy.
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json?v=" + Date.now())
+        var $summary = $('#scholar-citation-summary');
+        var statsPath = "google-scholar-stats/gs_data.json?v=" + Date.now();
+        var rawUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/' + statsPath;
+        var request = $.getJSON(gsDataBaseUrl + statsPath);
+        {% if site.google_scholar_stats_use_cdn %}
+        request = request.then(null, function () { return $.getJSON(rawUrl); });
+        {% endif %}
+        request
         .done(function (data) {
             var totalCitation = data['citedby'];
             var el = document.getElementById('total_cit');
-            if (el && totalCitation) el.textContent = totalCitation;
+            if (Number.isInteger(totalCitation)) {
+                if (el) el.textContent = totalCitation;
+                var summary = '总被引 ' + totalCitation.toLocaleString('zh-CN') + ' 次';
+                if (data.updated) {
+                    // Older snapshots store the GitHub Actions (UTC) timestamp without a zone.
+                    var timestamp = data.updated.replace(' ', 'T').replace(/(\.\d{3})\d+$/, '$1');
+                    var date = new Date(/(?:Z|[+-]\d{2}:\d{2})$/.test(timestamp) ? timestamp : timestamp + 'Z');
+                    if (!isNaN(date.getTime())) {
+                        summary += '（截至 ' + date.toLocaleDateString('zh-CN', {timeZone: 'Asia/Shanghai'}) + '）';
+                    }
+                }
+                $summary.text(' ' + summary);
+            }
 
             var citationEles = document.getElementsByClassName('show_paper_citations');
             Array.prototype.forEach.call(citationEles, function(element) {
@@ -60,16 +78,17 @@
                         !(start.compareDocumentPosition(this) & Node.DOCUMENT_POSITION_FOLLOWING) ||
                         !(this.compareDocumentPosition(end) & Node.DOCUMENT_POSITION_FOLLOWING)) return;
                     var $li = $(this);
-                    if (!$li.find('span[style*="background-color"]').length) return;
                     if ($li.find('.paper-cited').length) return;
                     var $em = $li.find('em').first();
                     if (!$em.length) return;
                     var text = $em.text().trim();
                     if (text.length < 15) return;
 
+                    var paperId = $li.find('[data-scholar-id]').first().attr('data-scholar-id');
+                    var publication = data.publications[paperId];
                     var norm = canonicalTitle(text);
-                    var count = titleMap[norm];
-                    if (count === undefined && norm) {
+                    var count = paperId ? publication && publication.num_citations : titleMap[norm];
+                    if (count === undefined && !paperId && norm) {
                         for (var key in titleMap) {
                             if (key && (key.indexOf(norm) >= 0 || norm.indexOf(key) >= 0)) {
                                 count = titleMap[key];
@@ -77,7 +96,7 @@
                             }
                         }
                     }
-                    if (count === undefined) count = 0;
+                    if (!Number.isInteger(count)) return;
                     var color;
                     if (count === 0) color = '#9ca3af';
                     else if (count < 10) color = '#4285f4';
@@ -89,12 +108,9 @@
                     );
                 });
 
-                // Wait for GitHub stars to inject, then aggregate
-                setTimeout(function() {
-                  if (typeof aggregateYearStats === 'function') aggregateYearStats();
-                }, 2500);
+                if (typeof aggregateYearStats === 'function') aggregateYearStats();
             }
         })
-        .fail(function() {});
+        .fail(function() { $summary.text(' 引用数据暂不可用'); });
     })
 </script>

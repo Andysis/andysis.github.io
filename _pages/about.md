@@ -8,13 +8,6 @@ redirect_from:
   - /about.html
 ---
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
 <span class='anchor' id='about-me'></span>
 
 <span class='anchor' id='-educations'></span>
@@ -85,7 +78,8 @@ redirect_from:
 
 # 📝 一作与通讯的论文 
 ### (Note: <span style="color:#FFA500">&#42;</span>: 通讯作者, <span style="color:#0D6EFD">&#8224;</span>: 共同一作)
-<div id="publication-total-stats" style="color:red; font-weight:600; margin:0.25em 0 1em 0;">(📄×56: Top5x14, Top10x1, Ax12, Bx21；📈×0；⭐×0)</div>
+<div id="publication-total-stats" style="color:red; font-weight:600; margin:0.25em 0 1em 0;">(📄×56: Top5x14, Top10x1, Ax12, Bx21)</div>
+<p><a href="{{ site.author.googlescholar }}">Google 学术</a><span id="scholar-citation-summary" role="status"></span></p>
 
 ## 📆 2026年 <span style="color:red">(12: Top5x1, Top10x1, Ax4, Bx6)</span>：
 
@@ -107,7 +101,7 @@ redirect_from:
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B）</span> *KIDA: Kinematic-Intent Dual-path Alignment for Surgical Error Detection*, Yuxuan Luo<span style="color:#0D6EFD">&#8224;</span>, Kaixiang Yang<span style="color:#0D6EFD">&#8224;</span>, Yuxi Li<span style="color:#0D6EFD">&#8224;</span>, Wei Fang, Qiang Li<span style="color:#FFA500">&#42;</span>, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/yxluo8/KIDA), [**Paper**](https://papers.miccai.org/miccai-2026/paper/3626_paper.pdf)
 
-- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B）</span> *Mask to Concept: Auto-promptable SAM3 via Concept Embedding Searching for Training-free Few-shot Annotation*, Quan Zhou<span style="color:#0D6EFD">&#8224;</span>, Shaoqing Zhai<span style="color:#0D6EFD">&#8224;</span>, Qiang Hu<span style="color:#FFA500">&#42;</span>, Jia Chen, Qiang Li, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/Huster-Hq/M2C), [**Paper**](https://arxiv.org/abs/2606.26711)
+- <span data-scholar-id="LwQcmgYAAAAJ:2P1L_qKh6hAC" style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B）</span> *Mask to Concept: Auto-Promptable SAM3 via Efficient Test-Time Concept Embedding Search for Few-Shot Annotation*, Quan Zhou<span style="color:#0D6EFD">&#8224;</span>, Shaoqing Zhai<span style="color:#0D6EFD">&#8224;</span>, Qiang Hu<span style="color:#FFA500">&#42;</span>, Jia Chen, Qiang Li, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/Huster-Hq/M2C), [**Paper**](https://arxiv.org/abs/2606.26711)
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">BIBM</span><span style="color:red">（CCF-B，Regular，接收率\<20%）</span> *SingleJoDi: Single-Labeled Joint Diffusion Network for Curvilinear Structure Segmentation*, Xiaohuan Ding, Shujun Chen, Liang Zhang, Tianyu Zhao, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>, and Xin Yang<span style="color:#FFA500">&#42;</span>.
 

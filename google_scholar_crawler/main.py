@@ -2,14 +2,13 @@ from datetime import datetime
 import json
 import multiprocessing as mp
 import os
+from queue import Empty
 import re
 import time
-from urllib.error import URLError
 from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
-from scholarly import scholarly
 
 
 RESULTS_DIR = "results"
@@ -136,6 +135,8 @@ def fetch_profile_direct():
 
 
 def fetch_author_scholarly():
+    from scholarly import scholarly
+
     author = scholarly.search_author_id(os.environ["GOOGLE_SCHOLAR_ID"])
     scholarly.fill(author, sections=["basics", "indices", "counts", "publications"])
     author["data_source"] = "scholarly"
@@ -153,17 +154,17 @@ def fetch_with_timeout(seconds):
     queue = mp.Queue()
     process = mp.Process(target=fetch_worker, args=(queue,))
     process.start()
-    process.join(seconds)
+    try:
+        status, payload = queue.get(timeout=seconds)
+    except Empty as exc:
+        raise FetchTimeoutError(f"No Scholar data received within {seconds}s") from exc
+    finally:
+        process.join(1)
+        if process.is_alive():
+            process.terminate()
+            process.join()
+        queue.close()
 
-    if process.is_alive():
-        process.terminate()
-        process.join(5)
-        raise FetchTimeoutError(f"Timed out after {seconds}s")
-
-    if queue.empty():
-        raise RuntimeError("Scholar fetch exited without returning data")
-
-    status, payload = queue.get()
     if status == "ok":
         return payload
     raise RuntimeError(payload)
@@ -202,51 +203,6 @@ def write_results(author):
     }
     with open(os.path.join(RESULTS_DIR, SHIELDS_DATA), "w", encoding="utf-8") as outfile:
         json.dump(shieldio_data, outfile, ensure_ascii=False)
-
-
-def download_json(url, timeout=20):
-    with urlopen(url, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
-
-
-def write_fallback_results():
-    repository = os.environ.get("GITHUB_REPOSITORY", "Andysis/andysis.github.io")
-    base_url = f"https://raw.githubusercontent.com/{repository}/google-scholar-stats"
-    gs_url = f"{base_url}/{GS_DATA}"
-    shields_url = f"{base_url}/{SHIELDS_DATA}"
-
-    print("Trying to reuse the latest published citation data...")
-    author = download_json(gs_url)
-    author["fallback_updated"] = str(datetime.now())
-    author["fallback_reason"] = "Google Scholar fetch failed; reused latest published data."
-
-    try:
-        shieldio_data = download_json(shields_url)
-    except (URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"Could not fetch shield data, rebuilding it locally: {exc}")
-        shieldio_data = {
-            "schemaVersion": 1,
-            "label": "citations",
-            "message": f"{author.get('citedby', 0)}",
-        }
-
-    os.makedirs(RESULTS_DIR, exist_ok=True)
-    with open(os.path.join(RESULTS_DIR, GS_DATA), "w", encoding="utf-8") as outfile:
-        json.dump(author, outfile, ensure_ascii=False)
-    with open(os.path.join(RESULTS_DIR, SHIELDS_DATA), "w", encoding="utf-8") as outfile:
-        json.dump(shieldio_data, outfile, ensure_ascii=False)
-
-    print(
-        json.dumps(
-            {
-                "fallback": True,
-                "name": author.get("name"),
-                "citedby": author.get("citedby"),
-                "pub_count": len(author.get("publications", {})),
-            },
-            indent=2,
-        )
-    )
 
 
 def main():
@@ -302,14 +258,7 @@ def main():
                 print(f"Retrying in {wait}s...")
                 time.sleep(wait)
 
-    print(f"All Scholar attempts failed: {last_error}")
-    try:
-        write_fallback_results()
-        print("Done with fallback data.")
-    except Exception as fallback_error:
-        raise RuntimeError(
-            f"Scholar fetch failed and fallback data could not be reused: {fallback_error}"
-        ) from fallback_error
+    raise RuntimeError("Scholar fetch failed; the published snapshot was retained.") from last_error
 
 
 if __name__ == "__main__":

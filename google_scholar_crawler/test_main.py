@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from main import parse_profile_html
+import main
 
 
 PROFILE_HTML = """
@@ -29,7 +30,7 @@ PROFILE_HTML = """
 
 class ProfileParserTest(unittest.TestCase):
     def test_parses_profile_metrics_and_publications(self):
-        author = parse_profile_html(PROFILE_HTML)
+        author = main.parse_profile_html(PROFILE_HTML)
 
         self.assertEqual(author["name"], "Wang Zhiwei")
         self.assertEqual(author["citedby"], 1716)
@@ -43,7 +44,29 @@ class ProfileParserTest(unittest.TestCase):
 
     def test_rejects_block_page(self):
         with self.assertRaisesRegex(RuntimeError, "block/consent"):
-            parse_profile_html("<html><body>not a profile</body></html>")
+            main.parse_profile_html("<html><body>not a profile</body></html>")
+
+
+def send_large_result(queue):
+    queue.put(("ok", "x" * 200_000))
+
+
+class FetchTest(unittest.TestCase):
+    def test_reads_result_larger_than_process_pipe_buffer(self):
+        with patch.object(main, "fetch_worker", send_large_result):
+            self.assertEqual(len(main.fetch_with_timeout(10)), 200_000)
+
+    def test_failed_fetch_does_not_publish_a_snapshot(self):
+        with (
+            patch.object(main, "MAX_ATTEMPTS", 1),
+            patch.object(main, "fetch_profile_direct", side_effect=RuntimeError("blocked")),
+            patch.object(main, "fetch_with_timeout", side_effect=main.FetchTimeoutError),
+            patch.object(main, "write_results") as write_results,
+        ):
+            with self.assertRaisesRegex(RuntimeError, "Scholar fetch failed"):
+                main.main()
+
+        write_results.assert_not_called()
 
 
 if __name__ == "__main__":
