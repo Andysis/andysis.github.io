@@ -1,7 +1,9 @@
+from datetime import datetime, timezone
 import unittest
 from unittest.mock import patch
 
 import main
+from check_snapshot import refreshed_this_week
 
 
 PROFILE_HTML = """
@@ -67,6 +69,21 @@ class FetchTest(unittest.TestCase):
                 main.main()
 
         write_results.assert_not_called()
+
+
+class WeeklySnapshotTest(unittest.TestCase):
+    def test_uses_the_successful_fetch_time_for_delayed_schedules(self):
+        now = datetime(2026, 12, 1, 4, tzinfo=timezone.utc)
+        self.assertTrue(refreshed_this_week({"updated": "2026-11-30 12:34:04.282368"}, now))
+        self.assertTrue(refreshed_this_week({"updated": "2026-11-30T16:00:00+08:00"}, now))
+        self.assertFalse(refreshed_this_week({}, now))
+        self.assertFalse(refreshed_this_week({"updated": "2026-12-02T08:00:00+00:00"}, now))
+        self.assertFalse(
+            refreshed_this_week(
+                {"updated": "2026-11-30 07:59:59", "fallback_updated": "2026-11-30 20:35:00"},
+                now,
+            )
+        )
 
 
 if __name__ == "__main__":
