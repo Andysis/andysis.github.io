@@ -83,7 +83,9 @@
                             }
                         }
                     }
-                    if (!Number.isInteger(count)) return;
+                    // New papers may not appear in the latest Scholar snapshot yet.
+                    var hasCitationRecord = Number.isInteger(count);
+                    if (!hasCitationRecord) count = 0;
                     var color;
                     if (count === 0) color = '#9ca3af';
                     else if (count < 10) color = '#4285f4';
@@ -91,7 +93,7 @@
                     else if (count < 1000) color = '#f59e0b';
                     else color = '#ea4335';
                     $em.before(
-                        '<span class="paper-cited" style="font-size:0.85em;font-weight:600;color:' + color + ';margin-right:6px;vertical-align:middle;white-space:nowrap;">[cited ' + count + ']</span> '
+                        '<span class="paper-cited"' + (hasCitationRecord ? '' : ' title="主页引用数据暂未匹配到该论文，当前显示默认值 0"') + ' style="font-size:0.85em;font-weight:600;color:' + color + ';margin-right:6px;vertical-align:middle;white-space:nowrap;">[cited ' + count + ']</span> '
                     );
                 });
 
