@@ -5,6 +5,9 @@ $(function() {
 "SAMIX: Reinforcing SAM2 with Semantic Adapter and Reference Selecting Policy for Mix-Supervised Segmentation":
 "提出 SAMIX，把 SAM2 改造成能利用参考样本和弱标注的伪标签生成器。它解决了点、框、涂鸦、少量精标混在一起时难训练的问题，核心特色是用语义适配器理解图像内容，再用策略网络自动挑选最有帮助的参考样本，让没有精细标注的图也能生成更靠谱的分割掩码。",
 
+"Linguistically-Aligned and Visually-Grounded Preference Optimization for Clinically-Augmented Medical Report Generation":
+"提出 DPO-Clin，用直接偏好优化减少医学影像报告中的事实错误。方法构造措辞相近、临床发现不同的报告对，再通过切换影像训练模型根据图像证据判断哪份报告更准确，并用反事实样本处理正确但不确定的预测。在胸部 X 光和消化内镜数据上的实验显示，生成报告的临床事实指标有所提升。",
+
 "RouterNet: Hierarchical Point Routing Network for Robust Vertebral Landmark Localization on AP X-ray Images":
 "提出 RouterNet，用“路线规划”的方式找脊柱 X 光片上的 68 个关键点。它不再像热图方法那样容易漏点、错点，而是从整条脊柱的粗中心点一步步路由到椎体中心和角点；亮点是把解剖结构顺序和多尺度特征绑在一起，定位更完整，也更适合后续 Cobb 角测量。",
 
@@ -26,7 +29,7 @@ $(function() {
 "KIDA: Kinematic-Intent Dual-path Alignment for Surgical Error Detection":
 "提出 KIDA，用“实际做了什么”和“规范上应该怎么做”的对齐来识别机器人辅助手术中的细微操作错误。运动执行分支用轻量运动学线索捕捉不稳定、重复尝试等细节，临床意图分支把标准操作的文字描述作为正确参考；意图-执行对齐约束让正常动作贴近规范、错误动作主动远离规范，从而减少仅凭外观难以区分的误判。",
 
-"Mask to Concept: Auto-promptable SAM3 via Concept Embedding Searching for Training-free Few-shot Annotation":
+"Mask to Concept: Auto-Promptable SAM3 via Efficient Test-Time Concept Embedding Search for Few-Shot Annotation":
 "提出 M2C，把只会等待人工提示的 SAM3 变成可自动批量标注医学图像的工具。它从少量已标注掩码中搜索可迁移的概念嵌入，无需额外网络、重训练 SAM3 或人工编写文本提示；再用混合不确定性估计找出最值得人工复核的样本，把修正结果继续反馈给概念搜索，形成越标越准的人机协同闭环。",
 
 "Knowledge-Contrastive Fine-Grained Attention for CVS Recognition in Cholecystectomy Without Dense Labels":

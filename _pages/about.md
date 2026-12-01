@@ -79,7 +79,6 @@ redirect_from:
 # 📝 一作与通讯的论文 
 ### (Note: <span style="color:#FFA500">&#42;</span>: 通讯作者, <span style="color:#0D6EFD">&#8224;</span>: 共同一作)
 <div id="publication-total-stats" style="color:red; font-weight:600; margin:0.25em 0 1em 0;">(📄×56: Top5x14, Top10x1, Ax12, Bx21)</div>
-<p><a href="{{ site.author.googlescholar }}">Google 学术</a><span id="scholar-citation-summary" role="status"></span></p>
 
 ## 📆 2026年 <span style="color:red">(12: Top5x1, Top10x1, Ax4, Bx6)</span>：
 

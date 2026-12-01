@@ -5,7 +5,6 @@
         {% else %}
         var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
         {% endif %}
-        var $summary = $('#scholar-citation-summary');
         var statsPath = "google-scholar-stats/gs_data.json?v=" + Date.now();
         var rawUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/' + statsPath;
         var request = $.getJSON(gsDataBaseUrl + statsPath);
@@ -16,19 +15,7 @@
         .done(function (data) {
             var totalCitation = data['citedby'];
             var el = document.getElementById('total_cit');
-            if (Number.isInteger(totalCitation)) {
-                if (el) el.textContent = totalCitation;
-                var summary = '总被引 ' + totalCitation.toLocaleString('zh-CN') + ' 次';
-                if (data.updated) {
-                    // Older snapshots store the GitHub Actions (UTC) timestamp without a zone.
-                    var timestamp = data.updated.replace(' ', 'T').replace(/(\.\d{3})\d+$/, '$1');
-                    var date = new Date(/(?:Z|[+-]\d{2}:\d{2})$/.test(timestamp) ? timestamp : timestamp + 'Z');
-                    if (!isNaN(date.getTime())) {
-                        summary += '（截至 ' + date.toLocaleDateString('zh-CN', {timeZone: 'Asia/Shanghai'}) + '）';
-                    }
-                }
-                $summary.text(' ' + summary);
-            }
+            if (el && Number.isInteger(totalCitation)) el.textContent = totalCitation;
 
             var citationEles = document.getElementsByClassName('show_paper_citations');
             Array.prototype.forEach.call(citationEles, function(element) {
@@ -110,7 +97,6 @@
 
                 if (typeof aggregateYearStats === 'function') aggregateYearStats();
             }
-        })
-        .fail(function() { $summary.text(' 引用数据暂不可用'); });
+        });
     })
 </script>
