@@ -5,6 +5,7 @@ import os
 from queue import Empty
 import re
 import time
+from urllib.error import HTTPError
 from urllib.parse import parse_qs, urlencode, urlparse
 from urllib.request import Request, urlopen
 
@@ -19,6 +20,8 @@ MAX_ATTEMPTS = int(os.environ.get("SCHOLAR_MAX_ATTEMPTS", "2"))
 RETRY_BASE_SECONDS = int(os.environ.get("SCHOLAR_RETRY_BASE_SECONDS", "15"))
 DIRECT_TIMEOUT = int(os.environ.get("SCHOLAR_DIRECT_TIMEOUT", "20"))
 SCHOLAR_PROFILE_URL = "https://scholar.google.com/citations"
+SERPAPI_SEARCH_URL = "https://serpapi.com/search"
+SERPAPI_TIMEOUT = 30
 USER_AGENT = (
     "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
     "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"
@@ -134,6 +137,49 @@ def fetch_profile_direct():
         return parse_profile_html(response.read().decode("utf-8", errors="replace"))
 
 
+def fetch_profile_serpapi(api_key):
+    author_id = os.environ["GOOGLE_SCHOLAR_ID"]
+    params = urlencode(
+        {
+            "engine": "google_scholar_author",
+            "author_id": author_id,
+            "hl": "en",
+            "num": 100,
+            "output": "html",
+            "no_cache": "true",
+            "api_key": api_key,
+        }
+    )
+    request = Request(f"{SERPAPI_SEARCH_URL}?{params}", headers={"Accept": "text/html"})
+    with urlopen(request, timeout=SERPAPI_TIMEOUT) as response:
+        author = parse_profile_html(response.read().decode("utf-8", errors="replace"))
+
+    if "citedby" not in author or not any(
+        paper.get("author_pub_id", "").startswith(f"{author_id}:")
+        for paper in author["publications"]
+    ):
+        raise RuntimeError("SerpApi response is missing the requested Scholar profile data")
+
+    author["data_source"] = "serpapi_google_scholar_profile_html"
+    return author
+
+
+def fetch_profile():
+    api_key = os.environ.get("SERPAPI_API_KEY")
+    if api_key:
+        print(f"Fetching the Scholar profile through SerpApi ({SERPAPI_TIMEOUT}s timeout)...")
+        try:
+            return fetch_profile_serpapi(api_key)
+        except HTTPError as exc:
+            print(f"SerpApi request failed (HTTP {exc.code}).")
+        except Exception as exc:
+            # The provider URL contains the key. Log the error type without the URL.
+            print(f"SerpApi request failed ({type(exc).__name__}).")
+
+    print(f"Fetching the public Scholar profile ({DIRECT_TIMEOUT}s timeout)...")
+    return fetch_profile_direct()
+
+
 def fetch_author_scholarly():
     from scholarly import scholarly
 
@@ -206,10 +252,8 @@ def write_results(author):
 
 
 def main():
-    print(f"Fetching the public Scholar profile ({DIRECT_TIMEOUT}s timeout)...")
-
     try:
-        author = prepare_author(fetch_profile_direct())
+        author = prepare_author(fetch_profile())
         write_results(author)
         print(
             json.dumps(

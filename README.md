@@ -37,6 +37,7 @@ Some examples:
     1. Find your google scholar ID in the url of your google scholar page (e.g., https://scholar.google.com/citations?user=SCHOLAR_ID), where `SCHOLAR_ID` is your google scholar ID.
     1. Set GOOGLE_SCHOLAR_ID variable to your google scholar ID in `Settings -> Secrets -> Actions -> New repository secret` of the REPO website with `name=GOOGLE_SCHOLAR_ID` and `value=SCHOLAR_ID`.
     1. Enable the workflow in the repository's `Actions` tab. A successful run publishes `gs_data.json` to the `google-scholar-stats` branch. It is scheduled for Mondays at 08:00 UTC, with retries at 11:17 and 15:47 UTC when the week's snapshot is still missing. The workflow also runs when the crawler or its workflow changes on `main`, or when triggered manually. If fetching fails, the run fails and the previously published snapshot stays available.
+    1. If requests from GitHub Actions are blocked, add your SerpApi key as the `SERPAPI_API_KEY` Actions secret. The workflow then uses the [Google Scholar Author API](https://serpapi.com/google-scholar-author-api) to retrieve the same public profile, with direct Scholar access as a fallback.
 1. Generate favicon using [favicon-generator](https://redketchup.io/favicon-generator) and download all generated files to `REPO/images`.
 1. Modify the configuration of your homepage `_config.yml`:
     1. `title`: the title of your homepage

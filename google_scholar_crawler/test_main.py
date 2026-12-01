@@ -1,6 +1,8 @@
 from datetime import datetime, timezone
+from io import BytesIO
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
 
 import main
 from check_snapshot import refreshed_this_week
@@ -54,12 +56,50 @@ def send_large_result(queue):
 
 
 class FetchTest(unittest.TestCase):
+    def test_serpapi_reuses_profile_metrics_and_article_ids(self):
+        with (
+            patch.dict(main.os.environ, {"GOOGLE_SCHOLAR_ID": "LwQcmgYAAAAJ"}),
+            patch.object(main, "urlopen", return_value=BytesIO(PROFILE_HTML.encode())) as open_url,
+        ):
+            author = main.fetch_profile_serpapi("test-api-key")
+
+        request = open_url.call_args.args[0]
+        self.assertEqual(
+            parse_qs(urlparse(request.full_url).query),
+            {
+                "engine": ["google_scholar_author"],
+                "author_id": ["LwQcmgYAAAAJ"],
+                "hl": ["en"],
+                "num": ["100"],
+                "output": ["html"],
+                "no_cache": ["true"],
+                "api_key": ["test-api-key"],
+            },
+        )
+        self.assertEqual(author["citedby"], 1716)
+        self.assertEqual(author["publications"][0]["author_pub_id"], "LwQcmgYAAAAJ:test")
+        self.assertEqual(author["data_source"], "serpapi_google_scholar_profile_html")
+
+    def test_serpapi_failure_falls_back_without_logging_credentials(self):
+        author = {"citedby": 1716}
+        with (
+            patch.dict(main.os.environ, {"SERPAPI_API_KEY": "test-api-key"}),
+            patch.object(main, "fetch_profile_serpapi", side_effect=RuntimeError("test-api-key")),
+            patch.object(main, "fetch_profile_direct", return_value=author) as fetch_direct,
+            patch("builtins.print") as log,
+        ):
+            self.assertIs(main.fetch_profile(), author)
+
+        fetch_direct.assert_called_once_with()
+        self.assertNotIn("test-api-key", str(log.call_args_list))
+
     def test_reads_result_larger_than_process_pipe_buffer(self):
         with patch.object(main, "fetch_worker", send_large_result):
             self.assertEqual(len(main.fetch_with_timeout(10)), 200_000)
 
     def test_failed_fetch_does_not_publish_a_snapshot(self):
         with (
+            patch.dict(main.os.environ, {"SERPAPI_API_KEY": ""}),
             patch.object(main, "MAX_ATTEMPTS", 1),
             patch.object(main, "fetch_profile_direct", side_effect=RuntimeError("blocked")),
             patch.object(main, "fetch_with_timeout", side_effect=main.FetchTimeoutError),

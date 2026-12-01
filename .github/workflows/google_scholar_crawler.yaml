@@ -69,6 +69,7 @@ jobs:
         git push "${remote_repo}" HEAD:google-scholar-stats --force
       env:
         GOOGLE_SCHOLAR_ID: ${{ secrets.GOOGLE_SCHOLAR_ID }}
+        SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY }}
         PYTHONUNBUFFERED: "1"
         SCHOLAR_DIRECT_TIMEOUT: "20"
         SCHOLAR_FETCH_TIMEOUT: "45"
