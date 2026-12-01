@@ -32,7 +32,7 @@ redirect_from:
 <span class='anchor' id='-news'></span>
 
 # 🔥 重要事件
-- *2026.12*: &nbsp;🎉🎉 一篇本人通讯``AAAI 2027``会议（CCF-A）接收，祝贺李羽茜、杨凯翔！
+- *2026.12*: &nbsp;🎉🎉 一篇本人通讯``AAAI``会议（CCF-A）接收，祝贺李羽茜、杨凯翔！
 - *2026.09*: &nbsp;🎉🎉 一篇本人通讯``BIBM``会议（CCF-B）接收，祝贺丁小洹！
 - *2026.06*: &nbsp;🎉🎉 一篇本人通讯``ECCV``会议（CCF-B）接收，祝贺胡强、罗宇轩（本科生）！
 - *2026.06*: &nbsp;🎉🎉 两篇本人通讯``MICCAI``会议（CCF-B）接收，祝贺罗语宣（本科生）、翟少卿（武理联培）、杨凯翔、胡强！
@@ -83,7 +83,7 @@ redirect_from:
 
 ## 📆 2027年 <span style="color:red">(1: Ax1)</span>：
 
-- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">AAAI</span><span style="color:red">（CCF-A，已接收）</span> *SPRING: Semantic Probing for Task-aware Surgical Triplet Recognition*, Yuxi Li<span style="color:#0D6EFD">&#8224;</span>, Kaixiang Yang<span style="color:#0D6EFD">&#8224;</span>, Hongkuan Shi, Wei Fang, Qiang Li, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>.
+- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">AAAI</span><span style="color:red">（CCF-A）</span> *SPRING: Semantic Probing for Task-aware Surgical Triplet Recognition*, Yuxi Li<span style="color:#0D6EFD">&#8224;</span>, Kaixiang Yang<span style="color:#0D6EFD">&#8224;</span>, Hongkuan Shi, Wei Fang, Qiang Li, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>.
 
 ## 📆 2026年 <span style="color:red">(12: Top5x1, Top10x1, Ax4, Bx6)</span>：
 
