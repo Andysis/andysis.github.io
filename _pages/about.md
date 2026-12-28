@@ -80,7 +80,7 @@ redirect_from:
 
 # 📝 一作与通讯的论文 
 ### (Note: <span style="color:#FFA500">&#42;</span>: 通讯作者, <span style="color:#0D6EFD">&#8224;</span>: 共同一作)
-<div id="publication-total-stats" style="color:red; font-weight:600; margin:0.25em 0 1em 0;">(📄×58: Top5x14, Top10x1, Ax14, Bx21)</div>
+<div id="publication-total-stats" style="color:red; font-weight:600; margin:0.25em 0 1em 0;">(📄×59: Top5x14, Top10x1, Ax14, Bx22)</div>
 
 ## 📆 2027年 <span style="color:red">(2: Ax2)</span>：
 
@@ -150,7 +150,7 @@ redirect_from:
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">华中科技大学学报 (自然科学版)</span> *基于GAN的视网膜血管分割标签优化方法*, **Zhiwei Wang**, Zihang Huang, Yingjie Guo, Qiang Li, Xin Yang<span style="color:#FFA500">&#42;</span>. [**Paper**](https://eurekamag.com/research/099/045/099045891.php)
 
-## 📆 2024年 <span style="color:red">(7: Top5x2, Bx4)</span>：
+## 📆 2024年 <span style="color:red">(8: Top5x2, Bx5)</span>：
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">IEEE Transactions on Medical Imaging</span><span style="color:red">（中科院医学1区Top5%，影响因子>10）</span> *Robust Semi-supervised 3D Medical Image Segmentation with Diverse Joint-task Learning and Decoupled Inter-student Learning*, Quan Zhou, Bin Yu, Feng Xiao, Mingyue Ding, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>, Xuming Zhang<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/zxmboshi/DDL), [**Paper**](https://ieeexplore.ieee.org/document/10422981)
 
@@ -161,6 +161,8 @@ redirect_from:
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B，口头汇报，接收率\<3%）</span> *SALI: Short-term Alignment and Long-term Interaction Network for Colonoscopy Video Polyp Segmentation*, Qiang Hu<span style="color:#0D6EFD">&#8224;</span>, Zhenyu Yi<span style="color:#0D6EFD">&#8224;</span>, Ying Zhou, Fang Peng, Mei Liu, Qiang Li<span style="color:#FFA500">&#42;</span>, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/Scatteredrain/SALI), [**Paper**](https://arxiv.org/abs/2406.13532)
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B）</span> *Noise Removed Inconsistency Activation Map for Unsupervised Registration of Brain Tumor MRI between Pre-operative and Follow-up Phases*, Chongwei Wu<span style="color:#0D6EFD">&#8224;</span>, Xiaoyu Zeng<span style="color:#0D6EFD">&#8224;</span>, Hao Wang, Xu Zhang, Wei Feng, Qiang Li<span style="color:#FFA500">&#42;</span>, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/chongweiwu/NR-IAM), [**Paper**](https://link.springer.com/chapter/10.1007/978-3-031-72069-7_64)
+
+- <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">MICCAI</span><span style="color:red">（CCF-B）</span> *Accurate and Efficient Multi-class Segmentation for Aortic Branches and Zones in CTA*, Kaixiang Yang, Yuxuan Luo, Qiang Li, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/Kaixiang-Yang/AortaSeg24), [**Paper**](https://doi.org/10.1007/978-3-032-14246-7_8)
 
 - <span style="background-color:#1E40AF; color:white; padding:0.5px 4px; border:1px solid #0F2460; border-radius:6px; font-weight:normal; font-size:0.9em; text-shadow:0.5px 0.5px 1px rgba(0,0,0,0.2); box-shadow:1px 1px 2px rgba(0,0,0,0.1); display:inline-block;">BIBM</span><span style="color:red">（CCF-B）</span> *Improved Self-supervised Monocular Endoscopic Depth Estimation based on Pose Alignment-friendly Dynamic View Selection*, Ying Zhou<span style="color:#0D6EFD">&#8224;</span>, Shiquan He<span style="color:#0D6EFD">&#8224;</span>, Hao Wang, Fan Huang, Mei Liu, Qiang Li<span style="color:#FFA500">&#42;</span>, **Zhiwei Wang**<span style="color:#FFA500">&#42;</span>. [**Code**](https://github.com/adam99goat/DVSMono), [**Paper**](https://ieeexplore.ieee.org/abstract/document/10822271)
 
